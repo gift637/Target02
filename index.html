@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Target Rewards Program</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { background: #ffffff !important; }
+
+    :root {
+      --red: #CC0000;
+      --red-light: #FF3333;
+      --red-bg: #FFF5F5;
+      --gold: #E8A400;
+      --gold-light: #FFD040;
+      --gold-bg: #FFFBEE;
+      --text: #1A1A1A;
+      --muted: #666;
+      --border: #E8E8E8;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      padding: 24px 20px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeDown 0.5s ease both;
+    }
+
+    .target-logo {
+      width: 64px;
+      height: 64px;
+    }
+
+    /* ── BADGE ── */
+    .badge-wrap {
+      text-align: center;
+      padding: 28px 20px 0;
+      animation: fadeDown 0.5s 0.1s ease both;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold-bg);
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 100px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 20px 24px 28px;
+      animation: fadeDown 0.5s 0.15s ease both;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .hero h1 .amount {
+      color: var(--red);
+    }
+
+    /* ── QUICK START CARD ── */
+    .card {
+      margin: 0 16px 20px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .check-circle {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-circle svg {
+      width: 16px;
+      height: 16px;
+      stroke: white;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── CTA BUTTON ── */
+    .cta-wrap {
+      padding: 0 16px 14px;
+      animation: fadeUp 0.5s 0.25s ease both;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: var(--red);
+      color: var(--white);
+      text-align: center;
+      font-family: 'Nunito', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(204,0,0,0.30);
+    }
+
+    .cta-btn:hover {
+      background: #aa0000;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(204,0,0,0.38);
+    }
+
+    /* ── PERKS STRIP ── */
+    .perks {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      padding: 10px 16px 28px;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .perk svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ── SOCIAL PROOF TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      z-index: 999;
+      animation: slideUpToast 0.5s 1.2s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+
+    @keyframes slideUpToast {
+      from { transform: translateX(-50%) translateY(120px); opacity: 0; }
+      to   { transform: translateX(-50%) translateY(0);    opacity: 1; }
+    }
+
+    .toast-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .toast p {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .toast p strong { font-weight: 800; }
+    .toast p span { color: var(--muted); font-size: 12px; }
+
+    /* ── PROGRESS CARD ── */
+    .progress-card {
+      margin: 0 16px 28px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      animation: fadeUp 0.5s 0.4s ease both;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .progress-header span:first-child {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .progress-header span:last-child {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .progress-bar-bg {
+      background: #F0F0F0;
+      border-radius: 100px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--red), var(--red-light));
+      height: 100%;
+      width: 20%;
+      border-radius: 100px;
+      animation: growBar 1.2s 0.8s ease both;
+    }
+
+    @keyframes growBar {
+      from { width: 0%; }
+      to { width: 20%; }
+    }
+
+    .progress-note {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      padding: 0 16px 28px;
+      animation: fadeUp 0.5s 0.45s ease both;
+    }
+
+    .faq-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .faq-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .faq-arrow {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding: 0 18px;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 18px 16px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      animation: fadeUp 0.5s 0.5s ease both;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <svg class="target-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="#CC0000"/>
+      <circle cx="50" cy="50" r="32" fill="white"/>
+      <circle cx="50" cy="50" r="16" fill="#CC0000"/>
+    </svg>
+  </div>
+
+  <!-- BADGE -->
+  <div class="badge-wrap">
+    <span class="badge">🎯 Limited Time Offer</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Get Your <span class="amount">$750</span><br>Target Cashback</h1>
+  </div>
+
+  <!-- QUICK START CARD -->
+  <div class="card">
+    <div class="card-title">Quick Start Guide →</div>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-circle">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        Complete 4–5 simple deals
+      </div>
+      <div class="check-item">
+        <div class="check-circle">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        Provide a real email address
+      </div>
+      <div class="check-item">
+        <div class="check-circle">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        Enjoy your $750 cashback!
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <a href="https://linkthem.net/aff_c?offer_id=1177&aff_id=63747" target="_blank" class="cta-btn">Claim My Cashback</a>
+  </div>
+
+  <!-- PERKS -->
+  <div class="perks">
+    <div class="perk">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Use on Any Purchase
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Instant Delivery
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF TOAST -->
+  <div class="toast">
+    <div class="toast-icon">🎁</div>
+    <p><strong>Jessica M.</strong> just claimed a $750 cashback · <span>Just now</span></p>
+  </div>
+
+  <!-- PROGRESS CARD -->
+  <div class="progress-card">
+    <div class="progress-header">
+      <span>Deal Completion</span>
+      <span>1 of 5</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill"></div>
+    </div>
+    <p class="progress-note">Complete 4 more deals to unlock your $750 Target cashback.</p>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="faq-title">Frequently Asked Questions</div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I claim my cashback?
+        <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-answer">Click "Claim My Cashback," complete 4–5 simple deals, and provide your email address. Your $750 cashback will be sent directly to you.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Is this offer really free?
+        <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-answer">Yes! There is no purchase required to qualify for this cashback offer. Simply complete the required deals and submit your email.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How long does it take to receive my cashback?
+        <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-answer">Cashback is typically delivered within 3–5 business days after all deals are verified and your email is confirmed.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I use the cashback for any Target purchase?
+        <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-answer">Yes, your $750 cashback can be used on any eligible Target purchase, in-store or online.</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>© 2026 Target Cashback Promotion. All rights reserved.</footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Auto-dismiss toast after 4 seconds
+    setTimeout(() => {
+      const toast = document.querySelector('.toast');
+      if (toast) {
+        toast.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+        toast.style.transform = 'translateX(-50%) translateY(120px)';
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 400);
+      }
+    }, 4500);
+  </script>
+
+</body>
+</html>
